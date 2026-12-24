@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contrast checker</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=Space+Grotesk:wght@600;700&family=JetBrains+Mono&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>Contrast checker</h1>
+  <p class="lead">Pick a text colour and a background colour. Results follow the WCAG rules.</p>
+  <div class="row">
+    <div style="flex:1 1 10rem"><label for="fgHex">Text colour</label>
+      <div class="row"><input id="fgPick" type="color" value="#1a1a2e" aria-label="Pick text colour" style="flex:0 0 56px;padding:2px"><input id="fgHex" value="#1a1a2e" maxlength="7" spellcheck="false"></div></div>
+    <div style="flex:1 1 10rem"><label for="bgHex">Background colour</label>
+      <div class="row"><input id="bgPick" type="color" value="#ffe9b8" aria-label="Pick background colour" style="flex:0 0 56px;padding:2px"><input id="bgHex" value="#ffe9b8" maxlength="7" spellcheck="false"></div></div>
+  </div>
+  <button type="button" id="swap">Swap colours</button>
+  <p id="msg" class="status" role="status"></p>
+  <div id="sample" aria-label="Preview"><strong>Preview text</strong><br>The quick brown fox jumps over the lazy dog.</div>
+  <p class="big" id="ratio" aria-live="polite"></p>
+  <table>
+    <thead><tr><th scope="col">Check</th><th scope="col">Needs</th><th scope="col">Result</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
